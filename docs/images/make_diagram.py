@@ -1,4 +1,10 @@
-"""Architecture diagram for airgapped-rag-mcp: static PNG + looping GIF frames."""
+"""Architecture diagram for airgapped-rag-mcp: static PNG + looping GIF frames.
+
+  python make_diagram.py OUT_DIR [--frames]
+  cd OUT_DIR
+  ffmpeg -y -framerate 20 -i frames/f%03d.png -vf "palettegen=max_colors=128:stats_mode=diff" pal.png
+  ffmpeg -y -framerate 20 -i frames/f%03d.png -i pal.png -lavfi "paletteuse=dither=none:diff_mode=rectangle" -loop 0 architecture.gif
+"""
 import math
 import sys
 from pathlib import Path

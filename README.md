@@ -11,7 +11,7 @@ An **air-gapped, self-hosted RAG server for Claude**. Index large PDFs on a sepa
 
 ![How airgapped-rag-mcp works: drop a PDF, the offline server indexes it, Claude searches it over MCP](docs/images/architecture.gif)
 
-<sub>Still image: [docs/images/architecture.png](docs/images/architecture.png). Regenerate with `python docs/images/make_diagram.py docs/images --frames` (needs Pillow and the Inter font).</sub>
+<sub>Still image: [docs/images/architecture.png](docs/images/architecture.png). Regenerate: `python docs/images/make_diagram.py docs/images --frames` (needs Pillow and the Inter font), then build the GIF from `docs/images/frames/` with ffmpeg (see the script header).</sub>
 
 | Part | Tool |
 |---|---|

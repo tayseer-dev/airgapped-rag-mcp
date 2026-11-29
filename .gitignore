@@ -25,3 +25,7 @@ eval/private/
 Thumbs.db
 .vscode/
 .idea/
+
+# Diagram build output
+docs/images/frames/
+docs/images/pal.png
