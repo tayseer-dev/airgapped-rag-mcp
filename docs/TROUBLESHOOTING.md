@@ -63,7 +63,6 @@ pymupdf4llm is running its own OCR. Set `RAG_USE_MARKDOWN=0` (the default) in `r
 | SSH drops when idle | `ssh -o ServerAliveInterval=30 user@192.168.50.1` |
 | No Developer menu in the Claude app | Help → Troubleshooting → Enable Developer Mode |
 | Desktop app: `docs-rag` missing | Check `node -v`, use the full path to `npx.cmd`, and check Developer → Open MCP Log File. |
-| Typing commands for you with computer use | Not possible: terminals and the Run box are read-only for Claude's computer use on Windows. Run commands yourself, or use Claude Code. |
 
 ## Useful commands (server)
 

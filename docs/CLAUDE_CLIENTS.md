@@ -18,6 +18,13 @@ $p = [Environment]::GetEnvironmentVariable("Path","User"); [Environment]::SetEnv
 ```
 Then open a new PowerShell window and run `claude --version`.
 
+### Install on macOS or Linux
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+For other install methods and requirements, see the official guide: https://code.claude.com/docs/en/setup
+
 ### Add the server (for all folders)
 
 ```
@@ -50,6 +57,13 @@ The app starts `mcp-remote` on your laptop, and `mcp-remote` connects to the ser
    On macOS or Linux, use `"command": "npx"`.
 4. **Reload.** Go to **Developer → Reload MCP Configuration**. Open a new chat and check the **+** menu for `docs-rag`. The first start takes about 20–30 s, because `npx` downloads `mcp-remote`.
 5. **If it does not appear,** check **Developer → Open MCP Log File**.
+
+## Drop folder on macOS and Linux
+
+- **macOS:** Finder → Go → Connect to Server → `smb://192.168.50.1/inbox`. Log in with the server user name and the Samba password.
+- **Linux:** in the file manager, open `smb://192.168.50.1/inbox`, or mount it with `gio mount smb://192.168.50.1/inbox`.
+
+The laptop gets its cable address by DHCP automatically on all systems.
 
 ## Prompt tips
 

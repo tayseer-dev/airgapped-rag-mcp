@@ -25,6 +25,7 @@
   <a href="docs/ARCHITECTURE.md">How it works</a> ·
   <a href="docs/CLAUDE_CLIENTS.md">Connect Claude</a> ·
   <a href="docs/EVALUATION.md">Evaluation</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
   <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a>
 </p>
 
@@ -41,6 +42,8 @@
 - **Built for big PDFs:** 1,000+ page manuals, automatic OCR for scans, section-aware chunking.
 - **Cited answers:** Claude gets the document name and page numbers for every result.
 - **Free and open source:** Qdrant, Ollama + `bge-m3`, BM25 hybrid search, PyMuPDF, OCRmyPDF. No cloud services, no API keys.
+
+**Status:** v0.1. Tested end to end on one setup (Intel N97 mini PC, Debian 13, Windows laptop with Claude Code). The Claude desktop app uses the same MCP endpoint through a local bridge. Reports from other setups are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > **About "air-gapped":** the server has no internet connection and no connection to your company or home network. It has one link: a point-to-point Ethernet cable to your laptop, which may itself be online. If you need a strict air gap (no link at all), copy PDFs in with removable media and use Claude elsewhere; that setup is out of scope here.
 
@@ -59,8 +62,9 @@
 
 ## Requirements
 
-- **Server:** a mini PC, home server, old laptop or any x86-64 machine with **Debian 12 or 13**, **8 GB RAM or more** (12–16 GB recommended) and an SSD. Tested on an Intel N97 with 12 GB RAM.
-- **Laptop:** Windows, macOS or Linux with an Ethernet port (or a USB Ethernet adapter), and Claude Code or the Claude desktop app.
+- **Server:** a mini PC, home server, old laptop or any x86-64 machine with **Debian 12 or 13**, **8 GB RAM or more** (12–16 GB recommended) and an SSD with **20 GB free** (software and model about 8 GB, plus roughly 50–150 MB per 1,000 indexed pages). Tested on an Intel N97 with 12 GB RAM. Tested software versions: see the [CHANGELOG](CHANGELOG.md).
+- **Laptop:** Windows, macOS or Linux with an Ethernet port (or a USB Ethernet adapter), and Claude Code or the Claude desktop app. No admin rights are needed on Windows.
+- **A normal Ethernet cable** between the two. Modern network ports don't need a crossover cable.
 - **Internet on the server for setup only** (about 2–3 GB of downloads). After setup, disconnect it: everything works offline.
 - Check your IT policy before you connect a second network adapter to a work laptop, or store work documents on a personal device.
 
@@ -68,11 +72,14 @@
 
 ### 1. Server: install (needs internet)
 
-Copy this repository to the server (`git clone`, or a USB stick), then:
+Get the repository onto the server, with git (minimal Debian installs don't include it):
 ```bash
+sudo apt install -y git
+git clone https://github.com/tayseer-dev/airgapped-rag-mcp.git
 cd airgapped-rag-mcp
 sudo ./setup.sh
 ```
+Or download the ZIP from GitHub and copy it with a USB stick or `scp`. If the server has no network yet, see [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) ("Internet for setup").
 At the end, the script asks for a **Samba password**.
 
 Check:
@@ -101,12 +108,14 @@ The server gets `192.168.50.1`. The laptop gets `192.168.50.10–50` automatical
 
 ### 4. Use it
 
-- **Add a document:** drop the PDF into `R:\`. When it is done, it moves to `/srv/rag/processed`. On failure, it moves to `/srv/rag/failed`, with an `.error.txt` file.
+- **Add a document:** drop the PDF into `R:\` (or the `inbox` share on macOS / Linux). **PDF only**, directly in the folder (not in subfolders). Files are indexed one at a time. The file name becomes the document name. When it is done, it moves to `/srv/rag/processed`. On failure, it moves to `/srv/rag/failed`, with an `.error.txt` file.
 - **Update a document:** drop the new version with the **same file name**. The old version is replaced.
 - **Delete:** `/srv/rag/venv/bin/python /srv/rag/app/ingest.py --delete "File name without .pdf"`
 - **Status:** `/srv/rag/venv/bin/python /srv/rag/app/status.py`
 - **Progress:** `journalctl -u rag-watcher -f` (Ctrl+C stops watching; indexing continues)
 - **Ask Claude:** *"Search my docs: what are the licensing requirements for feature X? Cite the pages."*
+
+Update, backup, re-index, firewall, other network setups and uninstall: [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 ## MCP tools
 
@@ -157,25 +166,24 @@ The services read environment variables. Edit them in `/etc/systemd/system/rag-*
 
 If you change a chunk size, index the documents again: `ingest.py --force FILE.pdf`.
 
-## Security
+## Security and privacy
 
-- Qdrant and Ollama listen on `127.0.0.1` only.
-- Samba accepts only `192.168.50.x`.
-- **The MCP server has no login.** Allow port 8765 only from the cable network:
-  ```bash
-  sudo apt install ufw
-  sudo ufw allow from 192.168.50.0/24
-  sudo ufw enable
-  ```
-- After setup, disconnect the server from Wi-Fi / LAN so the cable is its only link (see TROUBLESHOOTING: "No internet needed after setup").
+- **Documents stay on the server.** The text that Claude retrieves (search results and pages it reads) becomes part of your Claude conversation, like text that you paste into Claude.
+- Qdrant and Ollama listen on `127.0.0.1` only. Samba accepts only `192.168.50.x`.
+- **The MCP server has no login.** Anyone who can reach port 8765 can search all documents. Keep the server on the direct cable only, and turn on the firewall: see [docs/OPERATIONS.md](docs/OPERATIONS.md#firewall-recommended). Enable it from the cable side, or you can lock yourself out.
+- After setup, disconnect the server from Wi-Fi / LAN, so that the cable is its only link.
 - Do not expose the server to the internet (for example with ngrok). Claude.ai custom connectors connect from Anthropic's cloud and cannot reach a private network. Use Claude Code or the Claude desktop app instead.
+- Report security problems privately: see [SECURITY.md](SECURITY.md).
 
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): pipeline, chunking and search design, and the design decisions
-- [docs/CLAUDE_CLIENTS.md](docs/CLAUDE_CLIENTS.md): Claude Code and Claude desktop app setup (Windows without admin rights)
+- [docs/CLAUDE_CLIENTS.md](docs/CLAUDE_CLIENTS.md): Claude Code and Claude desktop app setup (Windows without admin rights, macOS, Linux)
 - [docs/EVALUATION.md](docs/EVALUATION.md): how to measure retrieval quality, and how to build test sets
+- [docs/OPERATIONS.md](docs/OPERATIONS.md): status, update, re-index, backup, firewall, other networks, uninstall
+- [docs/FAQ.md](docs/FAQ.md): supported files, languages, Claude plans, GPU, ARM, data flow
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md): the problems found during real setups, with fixes
+- [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md)
 
 ## Repository layout
 
@@ -199,6 +207,9 @@ clients/                 laptop files (Claude Desktop config, drive mapping, Nod
 eval/unanswerable.jsonl  sample questions with no answer in the library
 tests/                   unit tests (pytest)
 docs/images/             logo, architecture diagram (GIF + PNG) and the scripts that draw them
+docs/*.md                architecture, Claude clients, operations, evaluation, FAQ, troubleshooting
+.github/                 CI workflow, issue and pull request templates
+CONTRIBUTING.md, SECURITY.md, CHANGELOG.md
 ```
 
 ## Third-party licenses

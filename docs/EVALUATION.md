@@ -34,16 +34,23 @@ Build a retrieval test set for my docs-rag MCP server.
    customer would ask), 6 "keyword" (exact terms, limits, numbers), 4 "multi" (answer needs
    2 pages), 6 "arabic" (questions in Arabic about the English content).
 4. For each: gold_pages, answer_key (3-8 words copied EXACTLY from the page), doc (exact name).
-5. Save as UTF-8 JSONL to eval/private/<name>.jsonl with keys id, question, gold_pages,
+5. Save as UTF-8 JSONL to eval/private/<name>.jsonl (on the laptop) with keys id, question, gold_pages,
    answer_key, type, doc. Do not answer the questions.
 ```
 
 Questions written by an LLM after reading the page tend to reuse its words. Add 10 or more **real questions** of your own as well.
 
+Copy the test set into the repository folder on the server (`eval/private/` is ignored by git), for example from the laptop:
+```
+ssh USER@192.168.50.1 "mkdir -p ~/airgapped-rag-mcp/eval/private"
+scp my_set.jsonl USER@192.168.50.1:~/airgapped-rag-mcp/eval/private/
+```
+On Windows, don't end a quoted path with `\` (write `"C:\path\my_set.jsonl"`, not `"C:\path\"`).
+
 ## 3. Quick retrieval test: `eval_retrieval.py`
 
 ```bash
-cd ~
+cd ~/airgapped-rag-mcp
 /srv/rag/venv/bin/python /srv/rag/app/eval_retrieval.py eval/private/my_set.jsonl            # whole library
 /srv/rag/venv/bin/python /srv/rag/app/eval_retrieval.py eval/private/my_set.jsonl --doc NAME # one document
 ```
@@ -57,7 +64,10 @@ It writes `eval_report.md` and `eval_details.csv`, comparing **hybrid**, **dense
 
 ## 4. Full offline evaluation: `eval_rag_offline.py`
 
+*New in 0.1: tested on sample data so far. Please report problems in an issue.*
+
 ```bash
+cd ~/airgapped-rag-mcp
 /srv/rag/venv/bin/python /srv/rag/app/eval_rag_offline.py \
   eval/private/faq.jsonl:My-FAQ-Document \
   eval/private/manual.jsonl \
