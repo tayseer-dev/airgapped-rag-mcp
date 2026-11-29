@@ -11,8 +11,8 @@ data/
 srv/
 registry.json
 pages/
-*_report.md
-*_details.csv
+/*_report.md
+/*_details.csv
 eval_report.md
 eval_details.csv
 
