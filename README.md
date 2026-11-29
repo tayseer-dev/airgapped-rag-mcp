@@ -9,12 +9,9 @@ An **air-gapped, self-hosted RAG server for Claude**. Index large PDFs on a sepa
 
 > **About "air-gapped":** the server has no internet connection and no connection to your company or home network. It has one link: a point-to-point Ethernet cable to your laptop, which may itself be online. If you need a strict air gap (no link at all), copy PDFs in with removable media and use Claude elsewhere; that setup is out of scope here.
 
-```
-Laptop (normal internet, e.g. Wi-Fi)              Server 192.168.50.1 (Debian, no internet)
-  R:\ (Samba drive) ── drop PDF ──────────►  /srv/rag/inbox ─► watcher ─► OCR? ─► chunk ─► bge-m3 + BM25 ─► Qdrant
-  Claude Code / Desktop ── MCP :8765 ─────►  mcp_server.py (search_docs, get_pages, list_docs)
-            └──────── direct Ethernet cable (DHCP from the server, no gateway) ────────┘
-```
+![How airgapped-rag-mcp works: drop a PDF, the offline server indexes it, Claude searches it over MCP](docs/images/architecture.gif)
+
+<sub>Still image: [docs/images/architecture.png](docs/images/architecture.png). Regenerate with `python docs/images/make_diagram.py docs/images --frames` (needs Pillow and the Inter font).</sub>
 
 | Part | Tool |
 |---|---|
