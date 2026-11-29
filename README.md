@@ -73,7 +73,7 @@ The server gets `192.168.50.1`. The laptop gets `192.168.50.10–50` automatical
 - **Delete:** `/srv/rag/venv/bin/python /srv/rag/app/ingest.py --delete "File name without .pdf"`
 - **Status:** `/srv/rag/venv/bin/python /srv/rag/app/status.py`
 - **Progress:** `journalctl -u rag-watcher -f` (Ctrl+C stops watching; indexing continues)
-- **Ask Claude:** *"Search my docs: how are Copilot Studio agents billed? Cite the pages."*
+- **Ask Claude:** *"Search my docs: what are the licensing requirements for feature X? Cite the pages."*
 
 ## MCP tools
 
@@ -87,7 +87,7 @@ The server gets `192.168.50.1`. The laptop gets `192.168.50.10–50` automatical
 
 | Step | Speed |
 |---|---|
-| Embedding | about 0.6–0.8 chunks/s. A 1,000-page manual takes about 1–2 hours. A 2,500-page manual took about 2.5 hours. |
+| Embedding | about 0.6–0.8 chunks/s. A 1,000-page PDF takes about 1–3 hours, depending on how dense the text is. |
 | Text extraction (plain mode) | minutes |
 | OCR of scanned pages | slow (hours for a large scanned PDF) |
 | Search | about 0.2–1 s |
@@ -98,12 +98,14 @@ Indexing uses all CPU cores. Drop large PDFs before you leave for the night. Ind
 
 The repo includes 2 offline evaluation scripts (no LLM, no API key). See [docs/EVALUATION.md](docs/EVALUATION.md).
 
-Example results from the author's library (Microsoft Copilot Studio documentation, 2,600+ pages, hybrid mode):
+Tested with large PDFs of **1,000+ pages** (the largest about 2,600 pages), with questions in English and Arabic. Example results (hybrid mode):
 
-| Test set | Hit@5 | MRR@10 |
+| Test | Hit@5 | MRR@10 |
 |---|---|---|
-| 39-page FAQ, 30 questions | 0.97 | 0.87 |
-| 2,574-page manual, 40 questions | 0.80 | 0.66 |
+| Short document (about 40 pages), 30 questions | 0.97 | 0.87 |
+| Large document (2,500+ pages), 40 questions | 0.80 | 0.66 |
+
+Run the same tests on your own documents: results depend on the documents and the questions.
 
 ## Configuration
 
@@ -164,6 +166,25 @@ clients/                 laptop files (Claude Desktop config, drive mapping, Nod
 eval/unanswerable.jsonl  sample questions with no answer in the library
 tests/                   unit tests (pytest)
 ```
+
+## Third-party licenses
+
+This repository contains only its own code, under the MIT license. It installs and uses these components, each under its own license:
+
+| Component | License | Note |
+|---|---|---|
+| **PyMuPDF**, **pymupdf4llm** | **AGPL-3.0** (or a commercial license from Artifex) | See below |
+| Qdrant, qdrant-client | Apache-2.0 | |
+| Ollama | MIT | |
+| `bge-m3` embedding model | MIT | |
+| OCRmyPDF | MPL-2.0 | |
+| Tesseract OCR | Apache-2.0 | |
+| MCP Python SDK | MIT | |
+| requests | Apache-2.0 | |
+| Docker Engine | Apache-2.0 | |
+| Samba, dnsmasq | GPL | Standard Debian packages |
+
+**About AGPL-3.0 (PyMuPDF):** personal and internal use is fine. If you **redistribute** a product that includes PyMuPDF, or **offer it as a network service to other people**, you must comply with the AGPL (for example, by publishing your source code) or buy a commercial license from Artifex. This is general information, not legal advice: check the license texts for your own use case.
 
 ## License
 

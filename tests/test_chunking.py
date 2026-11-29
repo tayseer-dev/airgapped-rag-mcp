@@ -1,6 +1,6 @@
 import chunking as K
 
-LONG = " ".join(f"Sentence {i} explains Microsoft 365 E5 compliance feature number {i}." for i in range(60))
+LONG = " ".join(f"Sentence {i} explains product compliance feature number {i}." for i in range(60))
 TABLE = "| SKU | Name | Price |\n|---|---|---|\n" + "\n".join(f"| SC-{i:03d} | Item {i} | {i * 10} |" for i in range(120))
 PAGES = [
     {"page": 1, "section": "", "text": "# Guide\n\n## 1. Overview\n\nThis guide covers E5.\n\n- item one\n- item two wraps\n  onto next line\n- item three"},
