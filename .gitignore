@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime data (never commit documents, vectors or results)
+*.pdf
+data/
+srv/
+registry.json
+pages/
+*_report.md
+*_details.csv
+eval_report.md
+eval_details.csv
+
+# Your own test sets (often built from private documents)
+eval/private/
+*.local.jsonl
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

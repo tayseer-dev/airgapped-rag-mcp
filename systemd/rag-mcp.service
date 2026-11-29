@@ -1,0 +1,18 @@
+[Unit]
+Description=RAG MCP server for Claude (port 8765)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=__RAG_USER__
+WorkingDirectory=/srv/rag/app
+Environment=RAG_ROOT=/srv/rag
+Environment=MCP_HOST=0.0.0.0
+Environment=MCP_PORT=8765
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/rag/venv/bin/python /srv/rag/app/mcp_server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

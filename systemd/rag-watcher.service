@@ -1,0 +1,18 @@
+[Unit]
+Description=RAG inbox watcher (PDF ingestion)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=__RAG_USER__
+WorkingDirectory=/srv/rag/app
+Environment=RAG_ROOT=/srv/rag
+Environment=RAG_USE_MARKDOWN=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/rag/venv/bin/python /srv/rag/app/watcher.py
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
