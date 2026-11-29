@@ -1,17 +1,50 @@
-# airgapped-rag-mcp
+<p align="center">
+  <img src="docs/images/logo.png" width="140" alt="airgapped-rag-mcp logo">
+</p>
 
-An **air-gapped, self-hosted RAG server for Claude**. Index large PDFs on a separate offline device (a mini PC, a home server, an old laptop) and search them from Claude through **MCP**.
+<h1 align="center">airgapped-rag-mcp</h1>
 
-- **Separate device, no internet.** After setup, the server needs no internet. It is reachable only over a **direct Ethernet cable** from your laptop. Documents, vectors and models never leave it. Only the search results that Claude reads go to your laptop, and from there to Claude.
-- **Large documents.** Drop PDFs (1,000+ pages is fine) into a shared folder from your laptop. The server extracts the text (with OCR for scans), chunks it, embeds it and stores it in a local vector database.
-- **Cited answers.** Claude (Claude Code or the Claude desktop app) searches the library and gets **document names and page numbers**.
-- **Free and open source:** Qdrant, Ollama + `bge-m3`, BM25 hybrid search, PyMuPDF, OCRmyPDF. No cloud services and no API keys.
+<p align="center">
+  <b>Your PDF library for Claude, on an offline device.</b><br>
+  Index large PDFs on a separate air-gapped server and search them from Claude through MCP, with document and page citations.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16A34A" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/MCP-compatible-0F766E" alt="MCP compatible">
+  <img src="https://img.shields.io/badge/Claude-Code%20%C2%B7%20Desktop-D97757?logo=anthropic&logoColor=white" alt="Claude Code and Desktop">
+  <img src="https://img.shields.io/badge/Debian-12%20%7C%2013-A81D33?logo=debian&logoColor=white" alt="Debian 12 or 13">
+  <img src="https://img.shields.io/badge/offline-air--gapped-B91C1C" alt="Offline, air-gapped">
+  <img src="https://img.shields.io/badge/search-bge--m3%20%2B%20BM25-2563EB" alt="Hybrid search: bge-m3 + BM25">
+  <a href="https://github.com/tayseer-dev/airgapped-rag-mcp/actions/workflows/ci.yml"><img src="https://github.com/tayseer-dev/airgapped-rag-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/ARCHITECTURE.md">How it works</a> ·
+  <a href="docs/CLAUDE_CLIENTS.md">Connect Claude</a> ·
+  <a href="docs/EVALUATION.md">Evaluation</a> ·
+  <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/architecture.gif" width="900" alt="How it works: drop a PDF, the offline server indexes it, Claude searches it over MCP">
+</p>
+<p align="center">
+  <sub>Still image: <a href="docs/images/architecture.png">architecture.png</a></sub>
+</p>
+
+## Why
+
+- **Offline by design:** the server has no internet. It is reached only over a direct Ethernet cable from your laptop. Documents, vectors and models stay on it; only the search results that Claude reads leave it.
+- **Built for big PDFs:** 1,000+ page manuals, automatic OCR for scans, section-aware chunking.
+- **Cited answers:** Claude gets the document name and page numbers for every result.
+- **Free and open source:** Qdrant, Ollama + `bge-m3`, BM25 hybrid search, PyMuPDF, OCRmyPDF. No cloud services, no API keys.
 
 > **About "air-gapped":** the server has no internet connection and no connection to your company or home network. It has one link: a point-to-point Ethernet cable to your laptop, which may itself be online. If you need a strict air gap (no link at all), copy PDFs in with removable media and use Claude elsewhere; that setup is out of scope here.
 
-![How airgapped-rag-mcp works: drop a PDF, the offline server indexes it, Claude searches it over MCP](docs/images/architecture.gif)
-
-<sub>Still image: [docs/images/architecture.png](docs/images/architecture.png). Regenerate: `python docs/images/make_diagram.py docs/images --frames` (needs Pillow and the Inter font), then build the GIF from `docs/images/frames/` with ffmpeg (see the script header).</sub>
+## Components
 
 | Part | Tool |
 |---|---|
@@ -165,6 +198,7 @@ config/                  Samba and dnsmasq templates
 clients/                 laptop files (Claude Desktop config, drive mapping, Node.js installer)
 eval/unanswerable.jsonl  sample questions with no answer in the library
 tests/                   unit tests (pytest)
+docs/images/             logo, architecture diagram (GIF + PNG) and the scripts that draw them
 ```
 
 ## Third-party licenses
