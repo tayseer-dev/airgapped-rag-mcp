@@ -5,8 +5,9 @@
 <h1 align="center">airgapped-rag-mcp</h1>
 
 <p align="center">
-  <b>Your PDF library for Claude, on an offline device.</b><br>
-  Index large PDFs on a separate air-gapped server and search them from Claude through MCP, with document and page citations.
+  <b>A secure, private PDF library for Claude, on a separate offline device.</b><br>
+  Search thousands of PDF pages from Claude with document and page citations. No cloud upload, no paid vector database,<br>
+  and no load on your work laptop. Built for workplaces with strict data governance.
 </p>
 
 <p align="center">
@@ -38,10 +39,11 @@
 
 ## Why
 
-- **Offline by design:** the server has no internet. It is reached only over a direct Ethernet cable from your laptop. Documents, vectors and models stay on it; only the search results that Claude reads leave it.
-- **Built for big PDFs:** 1,000+ page manuals, automatic OCR for scans, section-aware chunking.
-- **Cited answers:** Claude gets the document name and page numbers for every result.
-- **Free and open source:** Qdrant, Ollama + `bge-m3`, BM25 hybrid search, PyMuPDF, OCRmyPDF. No cloud services, no API keys.
+- **Secure by design.** The server has no internet and no connection to your company network. Only you can reach it, over a direct Ethernet cable from your laptop. Your full documents, the vector database and the AI model never leave the server.
+- **For strict data-governance rules.** Made for workplaces that don't allow uploading documents to cloud services or connecting to online databases. You still get grounded, cited answers from a large library of manuals, standards, contracts or tender documents. Note: the passages that Claude retrieves for a question become part of your Claude conversation, so check that your policy allows this.
+- **No paid vector database.** Everything is free and open source: Qdrant, Ollama + `bge-m3`, BM25 hybrid search, PyMuPDF, OCRmyPDF. No subscriptions and no API keys.
+- **No load on your work PC.** The heavy work (text extraction, OCR, embedding) runs on the separate device. Drop large PDFs before you leave, and they are indexed overnight. Your laptop only sends the search query.
+- **Built for big PDFs.** 1,000+ page documents, automatic OCR for scans, and section-aware chunking. Claude gets the document name and page numbers for every result.
 
 **Status:** v0.1. Tested end to end on one setup (Intel N97 mini PC, Debian 13, Windows laptop with Claude Code). The Claude desktop app uses the same MCP endpoint through a local bridge. Reports from other setups are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
