@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/offline-air--gapped-B91C1C" alt="Offline, air-gapped">
   <img src="https://img.shields.io/badge/search-bge--m3%20%2B%20BM25-2563EB" alt="Hybrid search: bge-m3 + BM25">
   <a href="https://github.com/tayseer-dev/airgapped-rag-mcp/actions/workflows/ci.yml"><img src="https://github.com/tayseer-dev/airgapped-rag-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://glama.ai/mcp/servers/tayseer-dev/airgapped-rag-mcp"><img src="https://img.shields.io/badge/Glama-MCP%20server-6D28D9" alt="Listed on Glama MCP servers"></a>
 </p>
 
 <p align="center">
